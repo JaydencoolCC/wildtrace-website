@@ -4,7 +4,7 @@ function showToast(message){toast.textContent=message;toast.hidden=false;clearTi
 document.querySelectorAll('[data-placeholder]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();showToast(a.dataset.placeholder+' link coming soon.')}));
 const dialog=document.getElementById('figure-dialog');
 function openFigure(src,alt){const image=dialog.querySelector('img');image.src=src;image.alt=alt;dialog.setAttribute('aria-label',alt);dialog.showModal()}
-for(const id of ['open-figure','enlarge'])document.getElementById(id).addEventListener('click',()=>openFigure('assets/scaling.png?v=2','Enlarged Figure 2 showing the effect of training set size on detection performance.'));
+for(const id of ['open-figure','enlarge'])document.getElementById(id).addEventListener('click',()=>openFigure('assets/scaling.png?v=3','Enlarged Figure 2 showing the effect of training set size on detection performance.'));
 document.querySelectorAll('[data-research-figure], [data-analysis-figure]').forEach(button=>button.addEventListener('click',()=>{const image=button.querySelector('img');openFigure(image.getAttribute('src'),image.alt)}));
 document.getElementById('close-figure').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
